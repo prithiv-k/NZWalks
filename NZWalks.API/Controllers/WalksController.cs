@@ -10,8 +10,9 @@ using NZWalks.API.Repositories;
 
 namespace NZWalks.API.Controllers
 {
-    [Route("api/[controller]")]
     [ApiController]
+    [ApiVersion("1.0")]
+    [Route("api/v{version:apiVersion}/[controller]")]//Proper Versioning Done using URL segment versioning
     public class WalksController : ControllerBase
     {
         private readonly IMapper mapper;
