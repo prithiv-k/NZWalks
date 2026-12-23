@@ -13,6 +13,7 @@ namespace NZWalks.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [ApiVersion("1.0")]// Versioning Done using URL segment versioning
     public class RegionsController : ControllerBase
     {
         private readonly IRegionRepository regionRepository;
