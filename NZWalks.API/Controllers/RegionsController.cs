@@ -57,6 +57,9 @@ namespace NZWalks.API.Controllers
         [Authorize(Roles = "Reader")]
         public async Task<IActionResult> GetById([FromRoute] Guid id)
         {
+            logger.LogInformation(
+                "GetById endpoint invoked with ID: {RegionId}",
+                id);
             var region = await regionRepository.GetByIDAsync(id);
 
             if (region == null)
@@ -64,6 +67,9 @@ namespace NZWalks.API.Controllers
                 throw new NotFoundException(
                     $"Region with ID {id} was not found.");
             }
+            logger.LogInformation(
+                "GetById endpoint ended with data:\n{Region}",
+                JsonSerializer.Serialize(region, new JsonSerializerOptions { WriteIndented = true }));
 
             return Ok(mapper.Map<RegionDto>(region));
         }
@@ -90,6 +96,9 @@ namespace NZWalks.API.Controllers
         public async Task<IActionResult> Create(
             [FromBody] AddRegionRequestDto addRegionRequestDto)
         {
+            logger.LogInformation(
+                "Create Region invoked with RequestPayload:\n{RegionRequest}",
+                JsonSerializer.Serialize(addRegionRequestDto, new JsonSerializerOptions { WriteIndented = true }));
             if (addRegionRequestDto == null)
             {
                 throw new BadRequestException(
@@ -101,6 +110,9 @@ namespace NZWalks.API.Controllers
             await regionRepository.CreateAsync(region);
 
             var regionDto = mapper.Map<RegionDto>(region);
+            logger.LogInformation(
+                "Create Region ended with Response:\n{Region}",
+                JsonSerializer.Serialize(regionDto, new JsonSerializerOptions { WriteIndented = true }));
 
             return CreatedAtAction(
                 nameof(GetById),
@@ -116,6 +128,10 @@ namespace NZWalks.API.Controllers
             [FromRoute] Guid id,
             [FromBody] UpdateRegionRequestDto updateRegionRequestDto)
         {
+            logger.LogInformation(
+                "Update Region invoked with ID: {RegionId} and RequestPayload:\n{RegionRequest}",
+                id,
+                JsonSerializer.Serialize(updateRegionRequestDto, new JsonSerializerOptions { WriteIndented = true }));
             if (updateRegionRequestDto == null)
             {
                 throw new BadRequestException(
@@ -133,6 +149,9 @@ namespace NZWalks.API.Controllers
             }
 
             var regionDto = mapper.Map<RegionDto>(updatedRegion);
+            logger.LogInformation(
+                "Update Region ended with Response:\n{Region}",
+                JsonSerializer.Serialize(regionDto, new JsonSerializerOptions { WriteIndented = true }));
 
             return Ok(regionDto);
         }

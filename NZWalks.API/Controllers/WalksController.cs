@@ -35,6 +35,9 @@ namespace NZWalks.API.Controllers
         public async Task<IActionResult> Create(
             [FromBody] AddWalkRequestDto addWalkRequestDto)
         {
+            logger.LogInformation(
+                "Create Walk request received with details: {@AddWalkRequestDto}",
+                addWalkRequestDto);
             if (addWalkRequestDto == null)
             {
                 throw new BadRequestException(
@@ -59,6 +62,9 @@ namespace NZWalks.API.Controllers
         [Authorize(Roles = "Reader")]
         public async Task<IActionResult> GetById([FromRoute] Guid id)
         {
+            logger.LogInformation(
+                "Get Walk by ID request received for ID: {WalkId}",
+                id);
             var walk = await walkRepository.GetByIDAsync(id);
 
             if (walk == null)
@@ -66,6 +72,10 @@ namespace NZWalks.API.Controllers
                 throw new NotFoundException(
                     $"Walk with ID {id} was not found.");
             }
+            logger.LogInformation(
+                "Walk with ID {WalkId} retrieved successfully{Wals}",
+                id,
+                walk);
 
             return Ok(mapper.Map<WalkDto>(walk));
         }
@@ -80,6 +90,9 @@ namespace NZWalks.API.Controllers
             [FromQuery] int pageNumber = 1,
             [FromQuery] int pageSize = 1000)
         {
+            logger.LogInformation(
+                "Get All Walks request received with parameters: filterOn={FilterOn}, filterBy={FilterBy}, sortBy={SortBy}, isAscending={IsAscending}, pageNumber={PageNumber}, pageSize={PageSize}",
+                filterOn, filterBy, sortBy, isAscending, pageNumber, pageSize);
             var walks = await walkRepository.GetAllAsync(
                 filterOn,
                 filterBy,
@@ -89,6 +102,9 @@ namespace NZWalks.API.Controllers
                 pageSize);
 
             var walksDto = mapper.Map<List<WalkDto>>(walks);
+            logger.LogInformation(
+                "Get All Walks request completed successfully with {WalkCount} walks retrieved",
+                walksDto.Count);
 
             return Ok(walksDto);
         }
@@ -102,6 +118,9 @@ namespace NZWalks.API.Controllers
             [FromRoute] Guid id,
             [FromBody] UpdateWalkRequestDto updateWalkRequestDto)
         {
+            logger.LogInformation(
+                "Update Walk request received for ID: {WalkId} with details: {@UpdateWalkRequestDto}",
+                id, updateWalkRequestDto);
             if (updateWalkRequestDto == null)
             {
                 throw new BadRequestException(

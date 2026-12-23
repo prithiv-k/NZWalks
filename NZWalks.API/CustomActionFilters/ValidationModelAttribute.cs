@@ -9,7 +9,15 @@ namespace NZWalks.API.CustomActionFilters
         {
             if (!context.ModelState.IsValid)
             {
-                context.Result = new BadRequestResult();
+                var logger = context.HttpContext.RequestServices
+                    .GetRequiredService<ILogger<ValidationModelAttribute>>();
+
+                logger.LogWarning(
+                    "Validation failed for {Path}: {@Errors}",
+                    context.HttpContext.Request.Path,
+                    context.ModelState);
+
+                context.Result = new BadRequestObjectResult($"{context.ModelState} hmm Failed");
             }
         }
     }
