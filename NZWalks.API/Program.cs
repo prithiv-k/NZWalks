@@ -87,8 +87,13 @@ builder.Services.AddDbContext<NZWalksDbContext>(options =>
             errorNumbersToAdd: null)));
 
 builder.Services.AddDbContext<NZWalksAuthDbContext>(options =>
-    options.UseSqlServer(
-        builder.Configuration.GetConnectionString("NZWalksAuthConnectionString")));
+{
+    var connectionString = builder.Environment.IsProduction()
+        ? builder.Configuration.GetConnectionString("NZWalksConnectionString")
+        : builder.Configuration.GetConnectionString("NZWalksAuthConnectionString");
+
+    options.UseSqlServer(connectionString);
+});
 
 // ------------------------------------
 // Dependency Injection
