@@ -80,7 +80,11 @@ builder.Services.AddSwaggerGen(options =>
 
 builder.Services.AddDbContext<NZWalksDbContext>(options =>
     options.UseSqlServer(
-        builder.Configuration.GetConnectionString("NZWalksConnectionString")));
+        builder.Configuration.GetConnectionString("NZWalksConnectionString"),
+        sqlOptions => sqlOptions.EnableRetryOnFailure(
+            maxRetryCount: 5,
+            maxRetryDelay: TimeSpan.FromSeconds(10),
+            errorNumbersToAdd: null)));
 
 builder.Services.AddDbContext<NZWalksAuthDbContext>(options =>
     options.UseSqlServer(

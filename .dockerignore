@@ -1,0 +1,7 @@
+**/bin/
+**/obj/
+**/.vs/
+.git/
+**/appsettings.Development.json
+**/secrets.json
+**/launchSettings.json
